@@ -1,0 +1,124 @@
+<html lang="en" style="--primary: #10b981; --primary-gradient: linear-gradient(135deg, #10b981 0%, #00a56d 100%);"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGPA Master | Academic Tracker</title>
+    <meta name="description" content="Calculate your CGPA with style. A premium, modern grade point calculator.">
+    
+    <!-- Fonts: Outfit (Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <!-- Removed injected scroll styles -->
+</head>
+<body class="">
+    <div class="background-mesh">
+        <div class="mesh-1"></div>
+        <div class="mesh-2"></div>
+        <div class="mesh-3"></div>
+    </div>
+    <div class="container">
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+                <h1>CGPA Master</h1>
+            </div>
+            <p class="tagline">Visualize your academic success</p>
+        </header>
+        <main class="calculator-grid">
+            <!-- Left Panel: Input -->
+            <section class="glass-card input-section">
+                <div class="card-header">
+                    <h2>Semester Subjects</h2>
+                    <div class="header-actions">
+                        <button id="add-btn" class="btn btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Subject
+                        </button>
+                    </div>
+                </div>
+                <div class="table-header">
+                    <div class="col">Subject</div>
+                    <div class="col">Grade</div>
+                    <div class="col">Credits</div>
+                    <div class="col action-col"></div>
+                </div>
+                <div id="subject-list" class="subject-list">
+                    <!-- JavaScript will populate this -->
+                </div>
+                <div class="card-footer">
+                    <button id="reset-btn" class="btn btn-text">Reset All</button>
+                </div>
+            </section>
+            <!-- Right Panel: Results -->
+            <section class="glass-card result-section">
+                <div class="result-content">
+                    <h2>Your CGPA</h2>
+                    
+                    <div class="gauge-container">
+                        <div class="gauge-bg"></div>
+                        <div class="gauge-fill" id="cgpa-gauge" style="background: conic-gradient(var(--primary) 92.5%, transparent 92.5%);"></div>
+                        <div class="gauge-cover">
+                            <span id="cgpa-value">9.25</span>
+                            <span class="gauge-label">/ 10.0</span>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Credits</span>
+                            <span class="stat-value" id="total-credits">12</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Points</span>
+                            <span class="stat-value" id="total-points">111</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grade-feedback" id="grade-feedback" style="color: rgb(16, 185, 129); background: rgba(16, 185, 129, 0.082);">🎓 Outstanding Performance!</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- Row Template -->
+    <template id="row-template">
+        <div class="subject-row">
+            <div class="col">
+                <input type="text" class="input-field subject-name" placeholder="Maths, Physics...">
+            </div>
+            <div class="col">
+                <div class="select-wrapper">
+                    <select class="input-field grade-select">
+                        <option value="10" data-label="O">O (90-100)</option>
+                        <option value="9" data-label="A+">A+ (80-89)</option>
+                        <option value="8" data-label="A">A (70-79)</option>
+                        <option value="7" data-label="B+">B+ (60-69)</option>
+                        <option value="6" data-label="B">B (50-59)</option>
+                        <option value="5" data-label="C">C (40-49)</option>
+                        <option value="0" data-label="F">F (Fail)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col">
+                <input type="number" class="input-field credit-input" value="3" min="1" max="20">
+            </div>
+            <div class="col action-col">
+                <button class="remove-btn" aria-label="Remove subject">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </template>
+    <script src="script.js"></script>
+</body></html>
